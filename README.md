@@ -23,8 +23,8 @@ Starting from an app with hardcoded strings? Run `npx i18next-cli localize` — 
 *To see [i18next-locize-backend](https://github.com/locize/i18next-locize-backend) in a working app example, check out:*
 
 - *[this react-tutorial](https://github.com/locize/react-tutorial) starting from [Step 2](https://github.com/locize/react-tutorial#step-2---use-the-locize-cdn)*
-- *[this guide](https://www.locize.com/blog/react-i18next/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme) starting from the step of [replacing i18next-http-backend with i18next-locize-backend](https://www.locize.com/blog/react-i18next/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme#how-look)*
-- *[this Angular blog post](https://www.locize.com/blog/angular-i18next/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme) [introducing i18next-locize-backend](https://www.locize.com/blog/angular-i18next/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme#how-look)*
+- *[this guide](https://www.locize.com/blog/react-i18next/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme) starting from the step of [replacing i18next-http-backend with i18next-locize-backend](https://www.locize.com/blog/react-i18next/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme#load-the-translations-from-locize)*
+- *[this Vue guide](https://www.locize.com/blog/i18next-vue?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme) starting from [loading the translations from Locize](https://www.locize.com/blog/i18next-vue?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme#load-the-translations-from-locize)*
 - *[the code integration part](https://www.youtube.com/watch?v=TFV_vhJs5DY&t=294s) in this [YouTube video](https://www.youtube.com/watch?v=TFV_vhJs5DY)*
 
 ## Troubleshooting
