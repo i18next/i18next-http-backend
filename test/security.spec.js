@@ -22,6 +22,9 @@ describe('security', () => {
       expect(isSafeLangUrlSegment('zh-Hant-HK')).to.be(true)
       expect(isSafeLangUrlSegment('pirate-speak')).to.be(true)
       expect(isSafeLangUrlSegment('my-custom.ns')).to.be(true)
+      // POSIX codes with a modifier, accepted by i18next 27 (#211)
+      expect(isSafeLangUrlSegment('sr@latin')).to.be(true)
+      expect(isSafeLangUrlSegment('en_US.UTF-8@euro')).to.be(true)
     })
 
     it('rejects path-traversal / URL-structure / control-char payloads', () => {
@@ -33,7 +36,6 @@ describe('security', () => {
       expect(isSafeLangUrlSegment('en#frag')).to.be(false)
       expect(isSafeLangUrlSegment('en%2F..')).to.be(false)
       expect(isSafeLangUrlSegment('en user')).to.be(false)
-      expect(isSafeLangUrlSegment('en@evil.com')).to.be(false)
       expect(isSafeLangUrlSegment('http:127.0.0.1:8080')).to.be(false)
       expect(isSafeLangUrlSegment('__proto__')).to.be(false)
       expect(isSafeLangUrlSegment('en\r\nX-Injected: bad')).to.be(false)
@@ -211,6 +213,39 @@ describe('security', () => {
         .to.equal('@org/pkg/en.json')
     })
 
+    it('requests a language code with `@` in the path (#211)', () => {
+      expect(interpolateUrl('/locales/{{lng}}/{{ns}}.json', { lng: 'sr@latin', ns: 'translation' }))
+        .to.equal('/locales/sr@latin/translation.json')
+      expect(interpolateUrl('https://cdn.example.com/{{lng}}/{{ns}}.json', { lng: 'en_US.UTF-8@euro+en', ns: 'translation' }))
+        .to.equal('https://cdn.example.com/en_US.UTF-8@euro+en/translation.json')
+      expect(interpolateUrl('{{lng}}/{{ns}}.json', { lng: 'sr@latin', ns: 'translation' }))
+        .to.equal('sr@latin/translation.json')
+      expect(interpolateUrl('/locales/resources.json?lng={{lng}}&ns={{ns}}', { lng: 'sr@latin', ns: 'translation' }))
+        .to.equal('/locales/resources.json?lng=sr@latin&ns=translation')
+    })
+
+    it('refuses a language code with `@` where it would change the host', () => {
+      for (const t of [
+        'https://{{lng}}.cdn.example.com/{{ns}}.json',
+        '//{{lng}}.cdn.example.com/{{ns}}.json',
+        'https://cdn.example.com{{lng}}/{{ns}}.json',
+        'https://cdn.example.com:{{lng}}/{{ns}}.json',
+        'https:{{lng}}/{{ns}}.json',
+        'https:/{{lng}}/{{ns}}.json',
+        'HTTPS:cdn.example.com{{lng}}/{{ns}}.json'
+      ]) {
+        expect(interpolateUrl(t, { lng: '@evil.example', ns: 'translation' })).to.equal(null)
+        expect(interpolateUrl(t, { lng: 'sr@latin', ns: 'translation' })).to.equal(null)
+      }
+    })
+
+    it('reads the authority after a special scheme written without `//`', () => {
+      expect(interpolateUrl('https:{{ns}}.cdn.example.com/{{lng}}.json', { lng: 'en', ns: '@evil.example/x' })).to.equal(null)
+      expect(interpolateUrl('https:/{{ns}}.cdn.example.com/{{lng}}.json', { lng: 'en', ns: 'evil.example/x' })).to.equal(null)
+      expect(interpolateUrl('https:{{ns}}.cdn.example.com/{{lng}}.json', { lng: 'en', ns: 'common' }))
+        .to.equal('https:common.cdn.example.com/en.json')
+    })
+
     it('ignores __proto__ placeholder', () => {
       expect(interpolateUrl('/{{__proto__}}/x', { __proto__: { a: 1 } }))
         .to.equal('/{{__proto__}}/x')
@@ -229,6 +264,20 @@ describe('security', () => {
         expect(err).to.be.an(Error)
         expect(err.message).to.contain('unsafe lng/ns value')
         expect(data).to.be(false)
+        done()
+      })
+    })
+
+    it('requests `sr@latin` (#211)', (done) => {
+      const requested = []
+      const backend = new Backend(null, {
+        loadPath: '/locales/{{lng}}/{{ns}}.json',
+        request: (options, url, payload, callback) => { requested.push(url); callback(null, { status: 200, data: '{"hello":"Zdravo"}' }) }
+      })
+      backend.read('sr@latin', 'translation', (err, data) => {
+        expect(err).to.be(null)
+        expect(requested).to.eql(['/locales/sr@latin/translation.json'])
+        expect(data).to.eql({ hello: 'Zdravo' })
         done()
       })
     })
