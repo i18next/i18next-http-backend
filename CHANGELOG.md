@@ -1,3 +1,7 @@
+### Unreleased
+
+- fix: a language code with `@`, such as the POSIX codes `sr@latin` or `en_US.UTF-8@euro` that i18next 27 and the language detector accept, is requested again (`/locales/sr@latin/translation.json`). Since 3.0.5 it was refused and i18next fell back without a word. `@` stays refused where it would change the host or userinfo of the request, also in a template that writes `https:` without `//` ([#211](https://github.com/i18next/i18next-http-backend/issues/211))
+
 ### 4.1.2
 
 - fix: with `reloadInterval` (on by default on a server), the timer kept its backend and the i18next instance behind it in memory for good, so a server creating an i18next instance per request (instead of one instance and clones) kept every one of them, and reloaded all of them every hour. The timer now holds the backend through a `WeakRef` and stops at its first tick after the instance is gone. A second `init()` of the same backend replaces its timer instead of adding one.
