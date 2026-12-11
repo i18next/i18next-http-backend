@@ -20,7 +20,7 @@ var i18nextHttpBackend = (function() {
 	}
 	function isSafeLangUrlSegment(v) {
 		if (!isSafeUrlSegmentBase(v)) return false;
-		if (v.indexOf("/") > -1 || v.indexOf("@") > -1) return false;
+		if (v.indexOf("/") > -1) return false;
 		return true;
 	}
 	function isSafeNsUrlSegment(v) {
@@ -75,7 +75,7 @@ var i18nextHttpBackend = (function() {
 		return Promise.resolve(maybePromise);
 	}
 	const interpolationRegexp = /\{\{(.+?)\}\}/g;
-	const URL_SCHEME_AND_AUTHORITY = /^([^:/\\?#]+:)?([/\\]{2}[^/\\?#]*)?/;
+	const URL_SCHEME_AND_AUTHORITY = /^(?:(?:https?|wss?|ftp):[/\\]*[^/\\?#]*|([^:/\\?#]+:)?([/\\]{2}[^/\\?#]*)?)/i;
 	function interpolateUrl(str, data) {
 		let unsafe = false;
 		const fill = (encode) => str.replace(interpolationRegexp, (match, key) => {
