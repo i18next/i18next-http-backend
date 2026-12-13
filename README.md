@@ -267,22 +267,6 @@ i18n
   })
 ```
 
----
+## Locize, from the people who maintain i18next
 
-<h3 align="center">Gold Sponsors</h3>
-
-<p align="center">
-  <a href="https://www.locize.com/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme" target="_blank">
-    <img src="https://raw.githubusercontent.com/i18next/i18next/master/assets/locize_sponsor_240.gif" width="240px">
-  </a>
-</p>
-
----
-
-**From the creators of i18next: localization as a service - locize.com**
-
-A translation management system built around the i18next ecosystem - [locize.com](https://www.locize.com?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme).
-
-With using [locize](https://www.locize.com/?utm_source=i18next_http_backend_readme&utm_medium=github&utm_campaign=readme) you directly support the future of i18next.
-
----
+[Locize](https://www.locize.com/i18next) is our translation management service, and its customers fund the work on i18next. It fits when people who do not write code change the texts, and when every language should be updated in one place.
