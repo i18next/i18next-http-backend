@@ -30,6 +30,7 @@ describe('security', () => {
     it('rejects path-traversal / URL-structure / control-char payloads', () => {
       expect(isSafeLangUrlSegment('../etc/passwd')).to.be(false)
       expect(isSafeLangUrlSegment('..')).to.be(false)
+      expect(isSafeLangUrlSegment('.')).to.be(false)
       expect(isSafeLangUrlSegment('foo/bar')).to.be(false)
       expect(isSafeLangUrlSegment('foo\\bar')).to.be(false)
       expect(isSafeLangUrlSegment('en?admin=true')).to.be(false)
@@ -97,6 +98,14 @@ describe('security', () => {
         .to.equal('/locales/en/common.json')
       expect(interpolateUrl('/locales/{{lng}}/{{ns}}.json', { lng: 'en+de', ns: 'a+b' }))
         .to.equal('/locales/en+de/a+b.json')
+    })
+
+    it('returns null for a lone dot, also as a part of a multiload join', () => {
+      const loadPath = '/locales/{{lng}}/{{ns}}/all.json'
+      expect(interpolateUrl(loadPath, { lng: '.', ns: 'translation' })).to.be(null)
+      expect(interpolateUrl(loadPath, { lng: 'en', ns: '.' })).to.be(null)
+      expect(interpolateUrl(loadPath, { lng: 'en+.', ns: 'translation' })).to.be(null)
+      expect(interpolateUrl(loadPath, { lng: 'en_US.UTF-8', ns: 'my.ns' })).to.be('/locales/en_US.UTF-8/my.ns/all.json')
     })
 
     it('returns null for path-traversal values', () => {

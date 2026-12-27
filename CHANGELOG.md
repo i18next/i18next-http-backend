@@ -1,3 +1,7 @@
+### Unreleased
+
+- fix: a lone `.` is refused as a language or namespace, as i18next-locize-backend does. It names no language, and `/locales/./translation.json` is requested as `/locales/translation.json`, outside of the language folders. Codes and namespaces with a dot in them (`en_US.UTF-8`, `my.ns`) work as before
+
 ### 4.1.3
 
 - fix: a language code with `@`, such as the POSIX codes `sr@latin` or `en_US.UTF-8@euro` that i18next 27 and the language detector accept, is requested again (`/locales/sr@latin/translation.json`). Since 3.0.5 it was refused and i18next fell back without a word. `@` stays refused where it would change the host or userinfo of the request, also in a template that writes `https:` without `//` ([#211](https://github.com/i18next/i18next-http-backend/issues/211))
