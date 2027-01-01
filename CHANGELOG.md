@@ -1,4 +1,4 @@
-### Unreleased
+### 4.1.4
 
 - fix: a lone `.` is refused as a language or namespace, as i18next-locize-backend does. It names no language, and `/locales/./translation.json` is requested as `/locales/translation.json`, outside of the language folders. Codes and namespaces with a dot in them (`en_US.UTF-8`, `my.ns`) work as before
 
