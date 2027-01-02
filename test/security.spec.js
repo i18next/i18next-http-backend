@@ -108,6 +108,14 @@ describe('security', () => {
       expect(interpolateUrl(loadPath, { lng: 'en_US.UTF-8', ns: 'my.ns' })).to.be('/locales/en_US.UTF-8/my.ns/all.json')
     })
 
+    it('returns null for a namespace of only dots and slashes', () => {
+      const loadPath = '/locales/{{ns}}/{{lng}}.json'
+      for (const ns of ['.', '/', './', '/.', './.']) {
+        expect(interpolateUrl(loadPath, { lng: 'en', ns })).to.be(null)
+      }
+      expect(interpolateUrl(loadPath, { lng: 'en', ns: './a/.b' })).to.be('/locales/./a/.b/en.json')
+    })
+
     it('returns null for path-traversal values', () => {
       expect(interpolateUrl('/locales/{{lng}}/{{ns}}.json', { lng: '../etc/passwd', ns: 'x' }))
         .to.equal(null)
