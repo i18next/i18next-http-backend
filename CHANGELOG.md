@@ -1,3 +1,7 @@
+### 4.1.5
+
+- fix: a namespace made only of dots and slashes (`./.`, `/`) is now refused too, as the lone `.` is since 4.1.4. It names no folder: with a template that has the namespace as a folder, `/locales/././en.json` is requested as `/locales/en.json`
+
 ### 4.1.4
 
 - fix: a lone `.` is refused as a language or namespace, as i18next-locize-backend does. It names no language, and `/locales/./translation.json` is requested as `/locales/translation.json`, outside of the language folders. Codes and namespaces with a dot in them (`en_US.UTF-8`, `my.ns`) work as before
